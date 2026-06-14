@@ -112,6 +112,11 @@ export const GALLERY_VIDEOS = [
   },
 ] as const;
 
+export const PRELOAD_VIDEO_SRCS = [
+  HERO_VIDEO_SRC,
+  ...GALLERY_VIDEOS.map((video) => video.src),
+] as const;
+
 export const BOOKING_TIMES = [
   "12:00",
   "14:00",

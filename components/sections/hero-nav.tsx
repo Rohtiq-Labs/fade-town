@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { HERO_EYEBROW, HERO_VIDEO_SRC, NAV_LINKS, SITE_NAME } from "@/data/site-data";
+import { HeroBackgroundVideo } from "@/components/hero-background-video";
+import { HERO_EYEBROW, NAV_LINKS, SITE_NAME } from "@/data/site-data";
 
 const ArrowIcon = () => (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2">
@@ -123,17 +124,7 @@ export const MainNav = () => {
 
 export const HeroSection = () => (
   <section className="hero">
-    <video
-      className="hero-bg"
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="auto"
-      aria-hidden="true"
-    >
-      <source src={HERO_VIDEO_SRC} type="video/mp4" />
-    </video>
+    <HeroBackgroundVideo />
     <div className="hero-overlay" />
     <div className="hero-content">
       <p className="label hero-eyebrow">{HERO_EYEBROW}</p>

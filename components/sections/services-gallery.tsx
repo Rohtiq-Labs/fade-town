@@ -1,3 +1,4 @@
+import { GalleryVideo } from "@/components/gallery-video";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { GALLERY_VIDEOS, INSTAGRAM_HANDLE, INSTAGRAM_URL, SERVICES } from "@/data/site-data";
 
@@ -59,16 +60,7 @@ export const GallerySection = () => (
           key={video.src}
           variant="in"
         >
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label={video.alt}
-          >
-            <source src={video.src} type="video/mp4" />
-          </video>
+          <GalleryVideo src={video.src} alt={video.alt} />
         </ScrollReveal>
       ))}
     </div>

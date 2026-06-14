@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Instrument_Sans } from "next/font/google";
+import { GALLERY_VIDEOS, HERO_VIDEO_SRC } from "@/data/site-data";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -28,6 +29,25 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${cormorant.variable} ${instrumentSans.variable}`}>
+      <head>
+        <link
+          rel="preload"
+          href={HERO_VIDEO_SRC}
+          as="video"
+          type="video/mp4"
+          fetchPriority="high"
+        />
+        {GALLERY_VIDEOS.map((video) => (
+          <link
+            key={video.src}
+            rel="preload"
+            href={video.src}
+            as="video"
+            type="video/mp4"
+            fetchPriority="low"
+          />
+        ))}
+      </head>
       <body>{children}</body>
     </html>
   );
